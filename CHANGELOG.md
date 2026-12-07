@@ -8,6 +8,17 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- **The dev-tooling image builds again.** Its tools float at `@latest`, and
+  osv-scanner has required Go 1.27 since v2.6.0, so its `go install` failed
+  on the pinned 1.26 toolchain and took `make tools-image` down with it,
+  along with every target that needs that image, `make build` and
+  `make check` included. The install step now runs with
+  `GOTOOLCHAIN=auto`, which lets a tool switch to the toolchain it asks for.
+  The image itself keeps `GOTOOLCHAIN=local`, so builds, tests and
+  govulncheck still use, and judge, the pinned toolchain.
+
 ### Security
 
 - Bumped the scaffold's Go toolchain from 1.26.5 to **1.26.11**, the current

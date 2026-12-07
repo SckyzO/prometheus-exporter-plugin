@@ -46,7 +46,15 @@ RUN git config --system --add safe.directory '*'
 # what's pinned above is the Go toolchain itself (for reproducible builds);
 # these auxiliary linters/scanners are kept current on every image rebuild so
 # contributors always run the newest checks and vulnerability data.
-RUN go install github.com/fzipp/gocyclo/cmd/gocyclo@latest \
+#
+# A floating tool can require a newer Go than the one pinned above:
+# osv-scanner has needed Go 1.27 since v2.6.0. GOTOOLCHAIN=auto lets this
+# one step switch to the toolchain such a tool asks for, instead of failing
+# the whole image build. It is exported inside this RUN only: the image
+# keeps the golang image's GOTOOLCHAIN=local, so `go build`, `go test` and
+# govulncheck still use, and judge, the toolchain pinned above.
+RUN export GOTOOLCHAIN=auto \
+ && go install github.com/fzipp/gocyclo/cmd/gocyclo@latest \
  && go install github.com/client9/misspell/cmd/misspell@latest \
  && go install github.com/gordonklaus/ineffassign@latest \
  && go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest \
