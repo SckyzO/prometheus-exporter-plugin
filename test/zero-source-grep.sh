@@ -116,7 +116,7 @@ esac
 # style nit. Scoped to the taught content
 # under skills/ commands/ agents/ only — the maintainer's own real handle
 # legitimately appears in .claude-plugin/*.json, LICENSE, README.md, and
-# the root CLAUDE.md (exempt by design — see CLAUDE.md's
+# .claude/CLAUDE.md (exempt by design — see CLAUDE.md's
 # Zero-source-mention rule). .github/ was never in this check's path
 # list, so no
 # basename-collision concern applies here.

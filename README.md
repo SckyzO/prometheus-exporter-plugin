@@ -76,9 +76,9 @@ Details, flags and per-target-model behaviour:
 
 ## Development
 
-[`CLAUDE.md`](CLAUDE.md) has the contribution rules for this repository:
-commit convention, language, the generic/specific template discipline, and
-how to test the plugin. [`TODO.md`](TODO.md) has the current implementation
+[`.claude/CLAUDE.md`](.claude/CLAUDE.md) has the contribution rules for this
+repository: commit convention, language, the generic/specific template
+discipline, and how to test the plugin. [`TODO.md`](TODO.md) has the current implementation
 backlog.
 
 To work on the plugin from a local checkout:

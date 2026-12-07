@@ -20,7 +20,7 @@ Conventional Commits with a scope naming the affected area, e.g.
 ## Language
 
 English for every shipped artifact: `SKILL.md`, `references/`, `assets/`
-templates, `commands/`, `agents/`, and the root `README.md`/`CLAUDE.md`.
+templates, `commands/`, `agents/`, the root `README.md`, and this file.
 `docs/design/` and `docs/plans/` are the maintainer's own working and
 planning history and may use another language: they are never loaded by the
 plugin at runtime, so they carry no obligation to be generic or translated.

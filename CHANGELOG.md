@@ -8,6 +8,38 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- **The dev-tooling image builds again.** Its tools float at `@latest`, and
+  osv-scanner has required Go 1.27 since v2.6.0, so its `go install` failed
+  on the pinned 1.26 toolchain and took `make tools-image` down with it,
+  along with every target that needs that image, `make build` and
+  `make check` included. The install step now runs with
+  `GOTOOLCHAIN=auto`, which lets a tool switch to the toolchain it asks for.
+  The image itself keeps `GOTOOLCHAIN=local`, so builds, tests and
+  govulncheck still use, and judge, the pinned toolchain.
+
+### Security
+
+- Bumped the scaffold's Go toolchain from 1.26.5 to **1.26.11**, the current
+  patch of that line. Against 1.26.5, govulncheck reaches 19 standard-library
+  advisories from a scaffolded exporter (GO-2026-5026, 5972, 6089, 6090, 6091,
+  6218, 6599, 6600, 6603, 6605, 6607, 6608, 6610, 6611, 6612, 6613, 6617, 6809
+  and 6859), fixed between 1.26.6 and 1.26.11, so `make check` failed on them
+  in every generated exporter.
+
+  The version moves in **six** places, not the one the generated `README.md`
+  claims: three `FROM golang:` lines (both Dockerfiles and the dev-tooling
+  image), `go.mod`'s `toolchain` directive, and the `go-version:` input of both
+  release workflows. The language floor, `go 1.26.0`, deliberately does not
+  move: raising it would be a breaking change for anyone building a generated
+  exporter with an older toolchain.
+- Bumped `golang.org/x/net` to **v0.60.0** in the scaffolded `go.mod`. At
+  v0.57.0, govulncheck reaches GO-2026-6603, 6610, 6611, 6612 and 6617 from a
+  scaffolded exporter; v0.60.0 fixes all five. Its requirements take
+  `golang.org/x/crypto` to v0.57.0, `golang.org/x/sync` to v0.23.0,
+  `golang.org/x/sys` to v0.48.0 and `golang.org/x/text` to v0.42.0.
+
 ## [0.10.0] - 2026-08-05
 
 Almost everything below came from running a scaffolded exporter against real

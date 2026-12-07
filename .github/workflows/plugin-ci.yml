@@ -90,6 +90,10 @@ jobs:
       # reject, only gross structural breakage: not JSON, not an object,
       # missing a required key) - and say so out loud via ::warning:: rather
       # than silently reporting green on a check that didn't really run.
+      #
+      # CLAUDE.md lives in .claude/, not at the repository root: the root is
+      # also the plugin root, where the validator warns that a CLAUDE.md is
+      # not loaded as project context, and --strict fails on that warning.
       - name: claude plugin validate (jq fallback if CLI unavailable)
         run: |
           set -eu
