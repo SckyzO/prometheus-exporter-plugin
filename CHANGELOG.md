@@ -8,6 +8,22 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Security
+
+- Bumped the scaffold's Go toolchain from 1.26.5 to **1.26.11**, the current
+  patch of that line. Against 1.26.5, govulncheck reaches 19 standard-library
+  advisories from a scaffolded exporter (GO-2026-5026, 5972, 6089, 6090, 6091,
+  6218, 6599, 6600, 6603, 6605, 6607, 6608, 6610, 6611, 6612, 6613, 6617, 6809
+  and 6859), fixed between 1.26.6 and 1.26.11, so `make check` failed on them
+  in every generated exporter.
+
+  The version moves in **six** places, not the one the generated `README.md`
+  claims: three `FROM golang:` lines (both Dockerfiles and the dev-tooling
+  image), `go.mod`'s `toolchain` directive, and the `go-version:` input of both
+  release workflows. The language floor, `go 1.26.0`, deliberately does not
+  move: raising it would be a breaking change for anyone building a generated
+  exporter with an older toolchain.
+
 ## [0.10.0] - 2026-08-05
 
 Almost everything below came from running a scaffolded exporter against real
