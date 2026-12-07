@@ -34,6 +34,11 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   release workflows. The language floor, `go 1.26.0`, deliberately does not
   move: raising it would be a breaking change for anyone building a generated
   exporter with an older toolchain.
+- Bumped `golang.org/x/net` to **v0.60.0** in the scaffolded `go.mod`. At
+  v0.57.0, govulncheck reaches GO-2026-6603, 6610, 6611, 6612 and 6617 from a
+  scaffolded exporter; v0.60.0 fixes all five. Its requirements take
+  `golang.org/x/crypto` to v0.57.0, `golang.org/x/sync` to v0.23.0,
+  `golang.org/x/sys` to v0.48.0 and `golang.org/x/text` to v0.42.0.
 
 ## [0.10.0] - 2026-08-05
 
